@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg-canvas: #faf5ee;
+    --bg-surface: #fffdf9;
+    --bg-surface-subtle: #f2e7e3;
+    --border-subtle: #e6d4cb;
+    --accent-primary: #7c1d35;
+    --accent-hover: #641529;
+    --text-primary: #2a1219;
+    --text-secondary: #664851;
+    --scroll-track: #faf5ee;
+    --scroll-thumb: #d8c1b8;
+    --scroll-thumb-hover: #7c1d35;
+  }
+
+  .dark {
+    color-scheme: dark;
+    --bg-canvas: #160d11;
+    --bg-surface: #211419;
+    --bg-surface-subtle: #2b1b22;
+    --border-subtle: #3e262f;
+    --accent-primary: #e06b88;
+    --accent-hover: #ea849d;
+    --text-primary: #fbf5ee;
+    --text-secondary: #c4aab2;
+    --scroll-track: #160d11;
+    --scroll-thumb: #3e262f;
+    --scroll-thumb-hover: #e06b88;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    letter-spacing: 0.005em;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .font-editorial {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Flagship SaaS multi-layered warm elevation & glassmorphic surfaces */
+@layer components {
+  .sp-card {
+    @apply rounded-2xl border border-[#7C1D35]/12 bg-[#FFFDF9]/95 backdrop-blur-sm transition-all duration-200 dark:border-[#F3DDE2]/12 dark:bg-[#211419]/95;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      0 1px 2px rgba(42, 18, 25, 0.04),
+      0 12px 28px -16px rgba(42, 18, 25, 0.12);
+  }
+
+  .dark .sp-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 245, 230, 0.05),
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 16px 32px -16px rgba(0, 0, 0, 0.65);
+  }
+
+  .sp-card-hover {
+    @apply hover:-translate-y-0.5;
+  }
+
+  .sp-card-hover:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 6px 14px -6px rgba(42, 18, 25, 0.08),
+      0 20px 36px -18px rgba(124, 29, 53, 0.16);
+  }
+
+  .dark .sp-card-hover:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 245, 230, 0.08),
+      0 10px 24px -10px rgba(0, 0, 0, 0.75),
+      0 20px 36px -18px rgba(224, 107, 136, 0.18);
+  }
+
+  .sp-btn-press {
+    @apply transition-all duration-150 active:scale-[0.98];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-card,
+  .sp-card-hover,
+  .sp-btn-press {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Warm academic scrollbar matching active theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+

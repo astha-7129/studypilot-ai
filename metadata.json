@@ -1,0 +1,6 @@
+{
+  "name": "StudyPilot AI",
+  "description": "An adaptive AI-powered study planner, syllabus parser, and focus companion tailored for B.Tech 1st-year engineering students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

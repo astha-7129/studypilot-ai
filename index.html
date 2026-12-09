@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyPilot AI — Adaptive Study Planner for Engineering Students</title>
+    <meta
+      name="description"
+      content="An adaptive AI-powered study planner, syllabus parser, and focus companion tailored for B.Tech 1st-year engineering students."
+    />
+    <meta property="og:title" content="StudyPilot AI — Adaptive Study Planner for Engineering Students" />
+    <meta
+      property="og:description"
+      content="Turn engineering deadlines into an adaptive daily study plan with AI syllabus parsing, spaced repetition, and focus tracking."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('studypilot_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAF5EE] text-[#2A1219] dark:bg-[#160D11] dark:text-[#FBF5EE] antialiased selection:bg-[#7C1D35]/20 selection:text-[#2A1219] dark:selection:bg-[#E06B88]/30 dark:selection:text-[#FBF5EE]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
