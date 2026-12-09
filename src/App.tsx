@@ -25,7 +25,6 @@ import {
 import {
   formatMinutesToTime,
   getPeakAnchorMinutes,
-  optimizeScheduleByAvailability,
 } from './utils/planner';
 import {
   computePriorityScore,
@@ -453,28 +452,6 @@ export default function App() {
     }
   };
 
-  const handleOptimizeSchedule = () => {
-    const optimized = optimizeScheduleByAvailability(
-      state.schedule,
-      state.availability,
-      state.subjects
-    );
-    setState((prev) => ({
-      ...prev,
-      schedule: optimized,
-    }));
-
-    notify(
-      `Weekly plan aligned with your ${
-        state.availability.peakEnergy === 'morning'
-          ? 'Morning Bird'
-          : state.availability.peakEnergy === 'afternoon'
-          ? 'Afternoon Grinder'
-          : 'Night Owl'
-      } focus window.`
-    );
-  };
-
   const handleAddSubject = (sub: Subject) => {
     setState((prev) => ({ ...prev, subjects: [...prev.subjects, sub] }));
     notify(`Added ${sub.name} to your subjects.`);
@@ -585,12 +562,10 @@ export default function App() {
           activePage={activePage}
           subjects={state.subjects}
           readinessScore={readinessScore}
-          replanning={replanLoading}
           theme={theme}
           onToggleTheme={handleToggleTheme}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
           onOpenAddTask={() => setAddTaskOpen(true)}
-          onReplanMissedDay={handleReplanMissedDay}
           onOpenCommandPalette={() => setCommandOpen(true)}
           onNavigate={setActivePage}
         />
@@ -672,7 +647,6 @@ export default function App() {
                   }}
                   onGenerateAISchedule={handleGenerateAISchedule}
                   onReplanMissedDay={handleReplanMissedDay}
-                  onOptimizeSchedule={handleOptimizeSchedule}
                   onStartFocus={(params) =>
                     setFocusContext({
                       open: true,

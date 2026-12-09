@@ -4,11 +4,9 @@ import {
   AlertTriangle,
   Bell,
   Calendar,
-  Loader2,
   Menu,
   Moon,
   Plus,
-  RefreshCw,
   Search,
   Sun,
 } from 'lucide-react';
@@ -21,12 +19,10 @@ interface HeaderProps {
   activePage: NavPage;
   subjects: Subject[];
   readinessScore: number;
-  replanning: boolean;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
   onOpenMobileMenu: () => void;
   onOpenAddTask: () => void;
-  onReplanMissedDay: () => void;
   onOpenCommandPalette: () => void;
   onNavigate: (page: NavPage) => void;
 }
@@ -44,12 +40,10 @@ export function Header({
   activePage,
   subjects,
   readinessScore,
-  replanning,
   theme,
   onToggleTheme,
   onOpenMobileMenu,
   onOpenAddTask,
-  onReplanMissedDay,
   onOpenCommandPalette,
   onNavigate,
 }: HeaderProps) {
@@ -130,7 +124,7 @@ export function Header({
           </div>
         </div>
 
-        {/* Right: Quick Search, Theme Switcher, Notifications, AI Replan, + Quick Task */}
+        {/* Right: Quick Search, Theme Switcher, Notifications, + Quick Task */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
@@ -228,21 +222,6 @@ export function Header({
               </div>
             )}
           </div>
-
-          {/* Quick Action: AI Replan */}
-          <button
-            type="button"
-            disabled={replanning}
-            onClick={onReplanMissedDay}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-[#E8C2CC] bg-[#FBEFF2] px-3 py-2 text-xs font-semibold text-[#7C1D35] hover:bg-[#F6DCE3] dark:border-[#E06B88]/35 dark:bg-[#E06B88]/15 dark:text-[#F299AF] dark:hover:bg-[#E06B88]/25 disabled:opacity-60 sp-btn-press whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            {replanning ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <RefreshCw className="h-3.5 w-3.5" />
-            )}
-            <span>{replanning ? 'Replanning...' : 'AI Replan'}</span>
-          </button>
 
           {/* Primary Quick Action: + Quick Task */}
           <button

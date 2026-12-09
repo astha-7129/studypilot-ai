@@ -29,7 +29,6 @@ interface WeeklyPlanViewProps {
   onDeleteBlock: (blockId: string) => void;
   onGenerateAISchedule: () => void;
   onReplanMissedDay: () => void;
-  onOptimizeSchedule: () => void;
   onStartFocus: (params: {
     subjectId: string;
     topicId?: string;
@@ -49,7 +48,6 @@ export function WeeklyPlanView({
   onDeleteBlock,
   onGenerateAISchedule,
   onReplanMissedDay,
-  onOptimizeSchedule,
   onStartFocus,
 }: WeeklyPlanViewProps) {
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
@@ -113,16 +111,6 @@ export function WeeklyPlanView({
               <span>7-Day Grid</span>
             </button>
           </div>
-
-          <button
-            type="button"
-            disabled={isBusy}
-            onClick={onOptimizeSchedule}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#7C1D35]/12 bg-[#FAF5EE] px-3.5 py-2 text-xs sm:text-sm font-medium text-[#2A1219] hover:border-[#7C1D35]/45 dark:border-[#F3DDE2]/12 dark:bg-[#160D11] dark:text-[#FBF5EE] dark:hover:border-[#E06B88]/45 disabled:opacity-60 sp-btn-press cursor-pointer whitespace-nowrap"
-          >
-            <Sparkles className="h-4 w-4 text-[#7C1D35] dark:text-[#E06B88]" />
-            <span>Sync Peak Energy</span>
-          </button>
 
           <button
             type="button"
